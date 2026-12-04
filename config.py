@@ -4,7 +4,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "gemini-embedding-001")
+EMBEDDING_DIMENSIONS = int(os.getenv("EMBEDDING_DIMENSIONS", "768"))
 LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
 CHROMA_PATH = os.getenv("CHROMA_PATH", "./chroma_docwise")
 UPLOAD_DIR = os.getenv("UPLOAD_DIR", "./uploaded_pdfs")
