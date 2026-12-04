@@ -7,7 +7,7 @@ import './App.css'
 
 function App() {
   const { uploading, uploadError, docInfo, uploadPdf } = useDocwiseUpload()
-  const { messages, thinking, sendMessage, clearMessages } = useDocwiseChat()
+  const { messages, thinking, sendMessage } = useDocwiseChat()
 
   const handleReset = () => {
     window.location.reload()

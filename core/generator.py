@@ -5,6 +5,10 @@ from prompts.system import DOCWISE_SYSTEM_PROMPT
 
 class Generator:
     def __init__(self):
+        if not GROQ_API_KEY:
+            raise RuntimeError(
+                "GROQ_API_KEY is not set. Add it to .env or your hosting environment variables."
+            )
         self.client = Groq(api_key=GROQ_API_KEY)
 
     def generate(self, question: str, chunks: list[dict]) -> dict:

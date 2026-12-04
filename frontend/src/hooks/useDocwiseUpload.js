@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const API_URL = 'http://localhost:8001'
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8001').replace(/\/+$/, '')
 
 export function useDocwiseUpload() {
   const [uploading, setUploading] = useState(false)
@@ -22,13 +22,13 @@ export function useDocwiseUpload() {
       })
       const data = await response.json()
 
-      if (data.error) {
-        setUploadError(data.error)
+      if (!response.ok || data.error) {
+        setUploadError(data.error || 'Upload failed. Please try again.')
         return
       }
 
       setDocInfo(data)
-    } catch (err) {
+    } catch {
       setUploadError('Upload failed. Is the backend running?')
     } finally {
       setUploading(false)

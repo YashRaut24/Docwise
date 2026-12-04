@@ -46,16 +46,20 @@ class Retriever:
         self.active_collection = self.client.get_collection(doc_id)
         self.active_doc_id = doc_id
 
-    def retrieve(self, query: str, k: int = TOP_K_RESULTS) -> list[dict]:
+    def retrieve(self, query: str, k: int = TOP_K_RESULTS, doc_id: str | None = None) -> list[dict]:
         """
-        Search the active document collection.
+        Search the specified document collection (or active_collection if doc_id is omitted).
         Returns chunks with their page numbers attached.
         """
-        if not self.active_collection:
+        if doc_id is not None:
+            collection = self.client.get_collection(doc_id)
+        elif self.active_collection is not None:
+            collection = self.active_collection
+        else:
             raise ValueError("No document loaded. Upload a PDF first.")
 
         query_embedding = self.embedder.embed(query)
-        results = self.active_collection.query(
+        results = collection.query(
             query_embeddings=[query_embedding],
             n_results=k
         )

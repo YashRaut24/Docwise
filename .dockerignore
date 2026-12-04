@@ -1,0 +1,14 @@
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+frontend/
+chroma_docwise/
+uploaded_pdfs/
+test_parser.py
+test_rag.py
+projects.js

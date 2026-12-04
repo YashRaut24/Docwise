@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const API_URL = 'http://localhost:8001'
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8001').replace(/\/+$/, '')
 
 export function useDocwiseChat() {
   const [messages, setMessages] = useState([])
@@ -21,13 +21,22 @@ export function useDocwiseChat() {
       })
       const data = await response.json()
 
+      if (!response.ok || data.error) {
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          text: data.error || 'Something went wrong. Please try again.',
+          pages: []
+        }])
+        return
+      }
+
       const assistantMessage = {
         role: 'assistant',
         text: data.answer,
-        pages: data.pages_used
+        pages: data.pages_used || []
       }
       setMessages(prev => [...prev, assistantMessage])
-    } catch (err) {
+    } catch {
       setMessages(prev => [...prev, {
         role: 'assistant',
         text: 'Something went wrong. Please try again.',
